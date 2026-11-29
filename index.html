@@ -585,7 +585,14 @@ sendButton.addEventListener("click",sendMessage);input.addEventListener("keydown
 const visitorNameInput=$("visitorNameInput");if(visitorNameInput)visitorNameInput.value=getVisitorName();
 $("saveVisitorName").addEventListener("click",()=>{const name=visitorNameInput.value.trim();if(!name){$("visitorNameStatus").textContent="Enter a name, or choose Use no name.";return;}if(name.length>40){$("visitorNameStatus").textContent="Please use 40 characters or fewer.";return;}savePreferredName(name);visitorNameInput.value=name;$("visitorNameStatus").textContent="JOPEY will call you "+name+" during this visit.";const homeStatus=$("homeVisitorNameStatus");if(homeStatus)homeStatus.textContent="Welcome, "+name+".";logActivity("Visitor name updated",name);});
 $("skipVisitorName").addEventListener("click",()=>{savePreferredName("");visitorNameInput.value="";$("visitorNameStatus").textContent="JOPEY will greet you without using a name.";logActivity("Visitor chose not to use a name");});
-$("homeSaveVisitorName").addEventListener("click",()=>{const field=$("homeVisitorNameInput"),name=field.value.trim();if(!name){$("homeVisitorNameStatus").textContent="Please enter a name, or choose Skip.";return;}if(name.length>40){$("homeVisitorNameStatus").textContent="Please use 40 characters or fewer.";return;}savePreferredName(name);if(visitorNameInput)visitorNameInput.value=name;$("visitorNameStatus").textContent="JOPEY will call you "+name+" during this visit.";logActivity("Visitor name saved",name);});
+$("homeSaveVisitorName").addEventListener("click",()=>{const field=$("homeVisitorNameInput"),name=field.value.trim();if(!name){$("homeVisitorNameStatus").textContent="Please enter a name, or choose Skip.";return;}if(name.length>40){$("homeVisitorNameStatus").textContent="Please use 40 characters or fewer.";return;}savePreferredName(name);if(visitorNameInput)visitorNameInput.value=name;$("visitorNameStatus").textContent="JOPEY will call you "+name+" during this visit.";
+  try {
+    logActivity("Visitor name saved", name);
+  } catch (error) {
+    console.warn("Could not record the welcome activity.", error);
+  }
+  navigate("chat");
+});
 $("homeSkipVisitorName").addEventListener("click",()=>{savePreferredName("");if(visitorNameInput)visitorNameInput.value="";$("homeVisitorNameStatus").textContent="No problem. JOPEY will greet you without a name.";$("visitorNameStatus").textContent="JOPEY will greet you without using a name.";logActivity("Visitor chose not to use a name");navigate("chat");});
 renderWelcome();
 window.addEventListener("pagehide",()=>{if(listeningActive)stopListening();});
